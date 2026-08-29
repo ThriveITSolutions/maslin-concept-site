@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Fabric study">
+<defs>
+<linearGradient id="g_product-04b" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#DFDACB"/><stop offset="0.55" stop-color="#B6AF9C"/><stop offset="1" stop-color="#DFDACB"/>
+</linearGradient>
+<linearGradient id="s_product-04b" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#000000" stop-opacity="0.05"/>
+<stop offset="0.5" stop-color="#000000" stop-opacity="0"/>
+<stop offset="1" stop-color="#000000" stop-opacity="0.10"/>
+</linearGradient>
+<filter id="n_product-04b" x="0" y="0" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.90" numOctaves="4" seed="54" result="t"/>
+<feColorMatrix in="t" type="saturate" values="0"/>
+</filter>
+<pattern id="w_product-04b" width="6" height="6" patternUnits="userSpaceOnUse">
+<path d="M0 0.5 H6 M0 3.5 H6" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>
+<path d="M0.5 0 V6 M3.5 0 V6" stroke="#4A443A" stroke-opacity="0.07" stroke-width="1"/>
+</pattern>
+</defs>
+<rect width="1000" height="1400" fill="url(#g_product-04b)"/>
+<rect width="1000" height="1400" fill="url(#w_product-04b)"/>
+<rect width="1000" height="1400" filter="url(#n_product-04b)" opacity="0.16" style="mix-blend-mode:multiply"/>
+<rect width="1000" height="1400" fill="url(#s_product-04b)"/>
+</svg>

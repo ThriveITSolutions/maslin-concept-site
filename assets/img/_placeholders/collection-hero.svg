@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Fabric study">
+<defs>
+<linearGradient id="g_collection-hero" x1="0" y1="0" x2="0.85" y2="1">
+<stop offset="0" stop-color="#1E3049"/><stop offset="1" stop-color="#0D131B"/>
+</linearGradient>
+<filter id="n_collection-hero" x="0" y="0" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.84" numOctaves="4" seed="93" result="t"/>
+<feColorMatrix in="t" type="saturate" values="0"/>
+</filter>
+<pattern id="w_collection-hero" width="7" height="7" patternUnits="userSpaceOnUse">
+<path d="M0 0.5 H7 M0 3.5 H7" stroke="#ffffff" stroke-opacity="0.046" stroke-width="1"/>
+<path d="M0.5 0 V7 M3.5 0 V7" stroke="#000000" stroke-opacity="0.054" stroke-width="1"/>
+</pattern>
+<radialGradient id="v_collection-hero" cx="0.5" cy="0.42" r="0.78">
+<stop offset="0.5" stop-color="#000000" stop-opacity="0"/>
+<stop offset="1" stop-color="#000000" stop-opacity="0.34"/>
+</radialGradient>
+</defs>
+<rect width="2400" height="1200" fill="url(#g_collection-hero)"/>
+<rect width="2400" height="1200" fill="url(#w_collection-hero)"/>
+<rect width="2400" height="1200" filter="url(#n_collection-hero)" opacity="0.20" style="mix-blend-mode:overlay"/>
+<rect width="2400" height="1200" fill="url(#v_collection-hero)"/>
+</svg>

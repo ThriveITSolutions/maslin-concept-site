@@ -1,0 +1,10 @@
+# Playwright MCP scratch output
+.playwright-mcp/
+
+# Logs
+*.log
+
+# OS cruft
+Thumbs.db
+Desktop.ini
+.DS_Store
