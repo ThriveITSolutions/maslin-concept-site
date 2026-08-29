@@ -39,10 +39,26 @@ like one brand instead of thirty unrelated pictures.
 > passes through the weave so the fabric glows faintly at its centre. Almost
 > black at the edges of frame. Slow, hypnotic, no cuts.
 
+> **Note.** The table below names `.jpg` because that is what Flow hands back.
+> The site now serves WebP. After downloading any picture, convert it and wire in
+> the `.webp` name:
+>
+> ```bash
+> ffmpeg -i in.jpg -c:v libwebp -quality 88 -compression_level 6 out.webp
+> ```
+>
+> Keep the JPEG master in `assets/img/_originals/`.
+
 Export the last frame as `assets/img/hero-poster.jpg` so the poster matches.
 
-**Also useful:** the hero already works as a still. If Flow video is slow, skip
-the video and just make `hero-poster.jpg`. The page falls back to it on its own.
+**Done.** The video was made on 2026-08-29 and lives at `assets/video/hero.mp4`.
+Set the video model to **Veo 3.1 Quality** and attach `hero-poster` as the start
+frame, so the still and the first frame match. Veo returns 8 s with an audio
+track; strip the audio and build a ping-pong loop afterwards. The two ffmpeg
+commands are in `handoff.md` under "The hero video".
+
+**Also useful:** the hero still works as a plain still. If Flow video is slow,
+skip the video and just make the poster. The page falls back to it on its own.
 
 ---
 

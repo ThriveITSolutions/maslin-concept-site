@@ -40,6 +40,18 @@ invented as needed. Images and video from Google Flow.
 - [x] **All 35 images generated in Flow, downloaded and wired in.** Every page
       uses real photography. No broken images on any page.
 - [x] SVG placeholders kept, parked in `assets/img/_placeholders/`.
+- [x] **All 35 photographs converted to WebP at quality 88.** 25 MB became
+      3.5 MB, an 86 percent cut, with no visible loss. All 56 references in the
+      five pages rewritten. Verified in Playwright: every image decodes on every
+      page. JPEG masters parked in `assets/img/_originals/`, git-ignored.
+- [x] **Hero video.** `assets/video/hero.mp4`, 1280x720, 16 s, 1.7 MB, silent.
+      Made in Flow with Veo 3.1 Quality, using `hero-poster` as the start frame
+      so the still and the first frame are identical. Built as a ping-pong loop
+      (forward then reversed) so it repeats with no visible cut. Verified
+      playing, muted and looping in a real browser.
+- [x] **Reduced motion pauses the hero video.** `main.js` gained a `hero()`
+      step. Everything else on the page already honoured the setting; the video
+      was new, so it needed the same treatment.
 - [x] `FLOW-PROMPTS.md`, `README.md`.
 - [x] Git repo initialised and pushed to GitHub.
 
@@ -60,16 +72,16 @@ invented as needed. Images and video from Google Flow.
 - Long prose on the craft page left a gap beside a short image. Added
   `.split--hold`, which holds the picture while the writing runs past.
 - Light placeholder SVGs had a distracting bright halo. Regenerated.
+- The Jamdani Kurta card meta read `Indigo Indigo, twice dipped ... countnbsp;`
+  on the index and collection pages. A bad edit had duplicated the string and
+  broken two `&nbsp;` entities. Now reads `Indigo, twice dipped · 950 count`.
 
 ## Open
 
-- [ ] **Hero video.** `assets/video/hero.mp4` does not exist, so the hero falls
-      back to its poster image. The prompt is in `FLOW-PROMPTS.md`.
-- [ ] **Image weight.** 26 MB of photography, roughly 700 KB per file. Slow on
-      mobile. Worth converting to WebP at about 75 percent quality before this
-      goes in front of a client.
-- [ ] Hero poster is 1376x768, slightly soft full-bleed on a large screen. A 2K
-      upscale exists in the Flow UI but only works by hand.
+- [ ] Hero stills and video are soft full-bleed on a large screen. The poster is
+      1376x768 and the video is 1280x720, and the CSS scales both by 1.12 on top
+      of `object-fit: cover`. A 2K upscale exists in the Flow UI but only works
+      by hand. The scene is dark and hazy, so it reads as mood rather than fault.
 - [ ] Optional: a real cart and checkout. Not asked for, not built.
 
 ## Known gaps, by choice not by accident

@@ -28,12 +28,11 @@ the server.
 
 ## What is left
 
-1. **The hero video.** `assets/video/hero.mp4` does not exist. The hero falls
-   back to `hero-poster.jpg`, which looks fine, so this is optional. The prompt
-   is in `FLOW-PROMPTS.md`.
-2. **Image weight.** 26 MB of JPEGs, about 700 KB each. Converting to WebP at
-   roughly 75 percent quality would cut that by more than half and is the single
-   biggest improvement left.
+1. **Hero sharpness.** The poster is 1376x768 and the video is 1280x720, and
+   the CSS scales both by 1.12 over `object-fit: cover`, so both are soft
+   full-bleed on a large screen. Flow can upscale to 2K, but only by hand. The
+   scene is dark and hazy, so it currently reads as mood, not fault.
+2. Nothing else. The site is complete.
 
 ## Google Flow, the working pipeline
 
@@ -78,6 +77,49 @@ That yields the original resolution: 1376x768 for 16:9, 896x1200 for 3:4.
 - **Use `.last()` on the send button.** A "Show thinking" button also matches
   `has-text("arrow_forward")` and causes a strict-mode violation mid-batch.
 
+## The hero video
+
+`assets/video/hero.mp4` — 1280x720, 16 s, 1.7 MB, no audio track.
+
+Made in Flow with **Veo 3.1 Quality** (not the default Omni 1.1 Flash; change it
+under the `tune` Settings button, "Video generation default"). The poster was
+uploaded as the **start frame**, so the video's first frame and
+`hero-poster.webp` are the same picture. That matters: the poster shows while
+the file loads and there is no jump when playback starts.
+
+Veo returned 8 s with an AAC track. Two ffmpeg passes finished it:
+
+```bash
+ffmpeg -i raw.mp4 -an -c:v libx264 -crf 23 -preset slow -pix_fmt yuv420p -movflags +faststart clean.mp4
+ffmpeg -i clean.mp4 -filter_complex "[0:v]split[a][b];[b]reverse,trim=start_frame=1:end_frame=191,setpts=PTS-STARTPTS[r];[a][r]concat=n=2:v=1[out]" -map "[out]" -an -c:v libx264 -crf 23 -preset slow -pix_fmt yuv420p -movflags +faststart hero.mp4
+```
+
+The second pass is the **ping-pong loop**: forward, then the same clip reversed
+with the duplicate end frames trimmed. Veo's last frame is close to its first
+but not identical, so a plain loop snapped every 8 s. Ping-pong removes the snap
+completely and reads naturally, because the cloth is only breathing. If you
+regenerate the video, do this pass again or the snap comes back.
+
+Flow charges **100 credits** per video and asks before spending them. Approve is
+a plain `div`, not a `button`, so click it by text, not by role.
+
+`main.js` has a `hero()` step that pauses the video under
+`prefers-reduced-motion: reduce`. Keep it. Everything else on the page already
+honoured that setting.
+
+## Images are WebP now
+
+All 35 photographs are WebP at quality 88, converted with ffmpeg:
+
+```bash
+ffmpeg -i in.jpg -c:v libwebp -quality 88 -compression_level 6 out.webp
+```
+
+25 MB became 3.5 MB with no visible loss. The JPEG masters sit in
+`assets/img/_originals/` and are git-ignored, so re-encoding at another quality
+needs no trip back to Flow. If you add a picture from Flow, convert it the same
+way before wiring it in.
+
 ## Gotchas in the site itself
 
 - **The signature is `assets/js/weave.js`.** It reads scroll progress of the
@@ -116,6 +158,7 @@ That yields the original resolution: 1376x768 for 16:9, 896x1200 for 3:4.
 - `index.html`, `collection.html`, `product.html`, `craft.html`, `contact.html`
 - `assets/css/main.css` (tokens at the top)
 - `assets/js/main.js`, `assets/js/weave.js`
-- `assets/img/` — 35 JPEGs, plus `_placeholders/` holding the original SVGs
-- `assets/video/` — empty, the hero video goes here
+- `assets/img/` — 35 WebP files at quality 88, plus `_placeholders/` holding the
+  original SVGs and `_originals/` holding the JPEG masters (git-ignored)
+- `assets/video/hero.mp4` — the hero loop
 - `FLOW-PROMPTS.md`, `README.md`, `tools/serve.js`, `.claude/launch.json`

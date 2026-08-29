@@ -70,7 +70,29 @@
   }
 
   /* ---------------------------------------------------------------------------
-     3. Cursor. A thin ring that widens over anything you can act on.
+     3. The hero video. It is decoration, so reduced motion stops it and the
+     poster stands in. Nothing else on the page depends on it playing.
+     ------------------------------------------------------------------------ */
+
+  function hero() {
+    var vid = $(".hero__media video");
+    if (!vid) return;
+
+    if (STILL) {
+      vid.removeAttribute("autoplay");
+      vid.pause();
+      vid.currentTime = 0;
+      return;
+    }
+
+    /* Some browsers refuse the autoplay promise. The poster is already in
+       place, so a refusal needs no handling beyond not throwing. */
+    var p = vid.play();
+    if (p && typeof p.catch === "function") { p.catch(function () {}); }
+  }
+
+  /* ---------------------------------------------------------------------------
+     4. Cursor. A thin ring that widens over anything you can act on.
      ------------------------------------------------------------------------ */
 
   function cursor() {
@@ -106,7 +128,7 @@
   }
 
   /* ---------------------------------------------------------------------------
-     4. Masthead. Solid once you leave the top, out of the way going down,
+     5. Masthead. Solid once you leave the top, out of the way going down,
         and it flips to ink over the light bands.
      ------------------------------------------------------------------------ */
 
@@ -139,7 +161,7 @@
   }
 
   /* ---------------------------------------------------------------------------
-     5. Menu panel and the small-screen menu.
+     6. Menu panel and the small-screen menu.
      ------------------------------------------------------------------------ */
 
   function menu() {
@@ -181,7 +203,7 @@
   }
 
   /* ---------------------------------------------------------------------------
-     6. Reveals.
+     7. Reveals.
      ------------------------------------------------------------------------ */
 
   function reveals() {
@@ -210,7 +232,7 @@
   }
 
   /* ---------------------------------------------------------------------------
-     7. Parallax. Elements carrying data-par drift against the scroll.
+     8. Parallax. Elements carrying data-par drift against the scroll.
      ------------------------------------------------------------------------ */
 
   function parallax() {
@@ -242,7 +264,7 @@
   }
 
   /* ---------------------------------------------------------------------------
-     8. The grade marquee.
+     9. The grade marquee.
      ------------------------------------------------------------------------ */
 
   function drift() {
@@ -272,7 +294,7 @@
   }
 
   /* ---------------------------------------------------------------------------
-     9. The atelier rail. A sticky frame, scrolled sideways.
+     10. The atelier rail. A sticky frame, scrolled sideways.
      ------------------------------------------------------------------------ */
 
   function rail() {
@@ -306,7 +328,7 @@
   }
 
   /* ---------------------------------------------------------------------------
-     10. Small controls: accordion, sizes, colours, filters.
+     11. Small controls: accordion, sizes, colours, filters.
      ------------------------------------------------------------------------ */
 
   function controls() {
@@ -338,7 +360,7 @@
   }
 
   /* ---------------------------------------------------------------------------
-     11. Forms. Nothing is sent anywhere; this is a portfolio build, so the
+     12. Forms. Nothing is sent anywhere; this is a portfolio build, so the
          controls confirm in place rather than pretending to reach a server.
      ------------------------------------------------------------------------ */
 
@@ -380,7 +402,7 @@
   }
 
   /* ---------------------------------------------------------------------------
-     12. Leaving a page. The veil comes back down first.
+     13. Leaving a page. The veil comes back down first.
      ------------------------------------------------------------------------ */
 
   function exits() {
@@ -406,6 +428,7 @@
 
   function start() {
     smooth();
+    hero();
     cursor();
     masthead();
     menu();
