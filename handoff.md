@@ -159,6 +159,9 @@ way before wiring it in.
 - `assets/css/main.css` (tokens at the top)
 - `assets/js/main.js`, `assets/js/weave.js`
 - `assets/img/` — 35 WebP files at quality 88, plus `_placeholders/` holding the
-  original SVGs and `_originals/` holding the JPEG masters (git-ignored)
+  original SVGs (committed) and `_originals/` holding the JPEG masters
+  (git-ignored, local only)
 - `assets/video/hero.mp4` — the hero loop
-- `FLOW-PROMPTS.md`, `README.md`, `tools/serve.js`, `.claude/launch.json`
+- `CLAUDE.md` — the working rules for editing the code. Read it first.
+- `FLOW-PROMPTS.md`, `README.md`, `progress.md`, `tools/serve.js`,
+  `.claude/launch.json`

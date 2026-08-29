@@ -1,8 +1,8 @@
 # Maslin — media production sheet
 
-Every image on the site is a placeholder right now: a generated SVG that looks
-like woven cloth. This sheet tells you exactly what to make in Google Flow and
-where each file goes.
+**All of this has been made.** Every slot below is filled and wired in, and the
+hero video exists. Keep this sheet as the record of what each picture is meant
+to be, and as the recipe if one ever needs regenerating.
 
 ---
 
@@ -148,15 +148,16 @@ That leaves the favicon alone, because it is a data URL rather than a file.
 4. Reload and check. Anything you have not generated yet will show as a broken
    image, so it is obvious what is still missing.
 
-**Keep the placeholders.** Do not delete the `.svg` files until every photograph
-is in. They are what makes the site presentable while the media is being made.
+**The placeholders are still in the repo,** parked in `assets/img/_placeholders/`.
+They are no longer used by any page. They stay as a record of the first pass and
+as a stand-in if a slot ever needs emptying again.
 
 ---
 
 ## 5. Order to work in
 
-If you only have time for some of it, do it in this order. The page falls apart
-top-down, so the top matters most.
+Only relevant if you are rebuilding the set. The page falls apart top-down, so
+the top matters most.
 
 1. `hero-poster.jpg` — or the hero video
 2. `craft-01.jpg` — the first thing under the signature section

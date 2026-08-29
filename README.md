@@ -60,21 +60,31 @@ craft.html          The revival, sixteen stages, seven grades
 contact.html        Atelier, studio, contact form
 
 assets/css/main.css Everything. Tokens at the top.
-assets/js/main.js   Nav, reveals, parallax, marquee, rail, forms, page exits
+assets/js/main.js   Hero video, nav, reveals, parallax, marquee, rail, forms
 assets/js/weave.js  The canvas loom
-assets/img/*.svg    Placeholder fabric textures, generated
-assets/video/       Empty. The hero video goes here.
+assets/img/*.webp   35 photographs, quality 88
+assets/video/hero.mp4  The hero loop, silent
 
+CLAUDE.md           Working rules for anyone editing the code
+handoff.md          The Google Flow pipeline and every trap in it
+progress.md         Running log of decisions, work done and what is open
 FLOW-PROMPTS.md     What to generate in Google Flow and where each file goes
 tools/serve.js      Static server for local preview
 ```
 
-## What is still placeholder
+## The media is real
 
-Every image is a generated SVG fabric texture, and `assets/video/hero.mp4` does
-not exist yet, so the hero falls back to its poster image. `FLOW-PROMPTS.md` has
-the exact prompt for each slot and a one-line command to swap the extensions
-once the real files are in.
+All 35 photographs and the hero video were generated in Google Flow against a
+single style bible, then wired in. Nothing on the site is a placeholder.
+
+The pictures are WebP at quality 88, 3.5 MB for the set. The JPEG masters are
+parked in `assets/img/_originals/` and git-ignored, so they stay on the machine
+that made them. The early SVG placeholders are kept in
+`assets/img/_placeholders/` and are committed, as a record of the first pass.
+
+The hero video is 16 seconds and silent. It is a ping-pong loop, the clip
+forward then reversed, so it repeats with no visible cut. Its first frame is the
+poster image, so nothing jumps when playback starts.
 
 ## Notes
 
@@ -85,5 +95,6 @@ once the real files are in.
   backend, which is correct for a portfolio build.
 - **The bag counter** is stored in the browser only.
 - **Reduced motion** is respected throughout: the pinned sections unpin, the
-  parallax stops, the cursor is removed and the layout holds.
+  parallax stops, the hero video pauses on its poster, the cursor is removed
+  and the layout holds.
 - Fonts come from Google Fonts, so the first load needs internet.

@@ -52,8 +52,13 @@ invented as needed. Images and video from Google Flow.
 - [x] **Reduced motion pauses the hero video.** `main.js` gained a `hero()`
       step. Everything else on the page already honoured the setting; the video
       was new, so it needed the same treatment.
-- [x] `FLOW-PROMPTS.md`, `README.md`.
+- [x] `FLOW-PROMPTS.md`, `README.md`, `CLAUDE.md`.
 - [x] Git repo initialised and pushed to GitHub.
+- [x] **Docs squared up.** `CLAUDE.md` written: run and verify steps, the hard
+      rules that came out of real bugs, the ES5-in-an-IIFE house style, and the
+      gaps that are deliberate. `README.md` had gone stale — it still claimed
+      every image was an SVG placeholder and that the hero video did not exist.
+      Corrected.
 
 ## Bugs found and fixed during verification
 
